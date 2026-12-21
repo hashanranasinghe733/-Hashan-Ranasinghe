@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hashan Ranainghe | Business Studies LMS</title>
+<style>
+:root{
+  --blue:#1565c0; --blue2:#1e88e5; --lblue:#e3f0fc; --dblue:#0d3c6e;
+  --white:#ffffff; --black:#111; --gray:#6b7280; --red:#d32f2f; --green:#2e7d32;
+  --gold:#f9a825;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:linear-gradient(135deg,#e3f0fc,#ffffff 40%,#e3f0fc);color:var(--black);min-height:100vh}
+.hidden{display:none!important}
+button{cursor:pointer;border:none;border-radius:8px;font-weight:600;transition:.2s}
+.btn{background:var(--blue);color:#fff;padding:12px 22px;font-size:15px}
+.btn:hover{background:var(--dblue)}
+.btn2{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:10px 20px}
+.btn2:hover{background:var(--lblue)}
+.btn-sm{padding:6px 14px;font-size:13px}
+.btn-green{background:var(--green);color:#fff;padding:7px 14px;font-size:13px}
+.btn-red{background:var(--red);color:#fff;padding:7px 14px;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #b9c8d8;border-radius:8px;font-size:15px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(30,136,229,.15)}
+label{font-size:13px;font-weight:600;color:var(--dblue);display:block;margin:12px 0 5px}
+.req::after{content:" *";color:var(--red)}
+.card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 4px 18px rgba(13,60,110,.10)}
+.center-box{max-width:460px;margin:40px auto}
+.msg{padding:10px 14px;border-radius:8px;font-size:14px;margin:10px 0}
+.err{background:#fdecea;color:var(--red)}
+.ok{background:#e8f5e9;color:var(--green)}
+
+/* NAV */
+nav{background:var(--dblue);color:#fff;padding:14px 30px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--blue2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.brand h1{font-size:20px;line-height:1.1}
+.brand small{display:block;font-size:11px;letter-spacing:3px;color:#9fc7ee;font-weight:400}
+
+/* HERO */
+.hero{text-align:center;padding:70px 20px 40px;background:linear-gradient(135deg,var(--dblue),var(--blue2));color:#fff}
+.hero h2{font-size:34px;margin-bottom:10px}
+.hero p{max-width:640px;margin:0 auto;font-size:16px;opacity:.92}
+.hero .teacher{margin-top:14px;font-size:15px;background:rgba(255,255,255,.12);display:inline-block;padding:8px 22px;border-radius:30px}
+
+/* CLASS GRID */
+.classes-sec{max-width:1100px;margin:40px auto;padding:0 20px}
+.classes-sec h3{text-align:center;font-size:24px;color:var(--dblue);margin-bottom:6px}
+.classes-sec .sub{text-align:center;color:var(--gray);margin-bottom:26px;font-size:15px}
+.class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.class-box{background:#fff;border-radius:14px;padding:26px 20px;text-align:center;box-shadow:0 4px 14px rgba(13,60,110,.10);border-top:5px solid var(--blue2);transition:.2s;cursor:pointer}
+.class-box:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(13,60,110,.2)}
+.class-box .yr{font-size:12px;background:var(--lblue);color:var(--blue);padding:4px 12px;border-radius:20px;font-weight:700}
+.class-box h4{font-size:19px;margin:12px 0 6px;color:var(--dblue)}
+.class-box p{font-size:13px;color:var(--gray)}
+
+/* DASHBOARD */
+.dash{max-width:1150px;margin:26px auto;padding:0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:12px 20px;background:#fff;border:2px solid #cfdcee;border-radius:10px;font-size:15px;color:var(--dblue)}
+.tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tab.locked{opacity:.55}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pack-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(13,60,110,.10);cursor:pointer;transition:.2s}
+.pack-card:hover{transform:translateY(-4px)}
+.pack-card .ph{height:130px;background:linear-gradient(120deg,var(--blue),var(--blue2));display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff}
+.pack-card .bd{padding:16px}
+.pack-card h4{color:var(--dblue);margin-bottom:4px}
+.pack-card p{font-size:13px;color:var(--gray)}
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.b-pend{background:#fff4e0;color:#b26a00}.b-ok{background:#e8f5e9;color:var(--green)}.b-no{background:#fdecea;color:var(--red)}
+
+/* PLAYLIST */
+.pl-main{display:flex;gap:16px;background:var(--dblue);color:#fff;border-radius:14px;padding:18px;margin-bottom:20px;align-items:center}
+.pl-main .thumb{width:220px;height:130px;border-radius:10px;background:linear-gradient(120deg,var(--blue2),#0d3c6e);display:flex;align-items:center;justify-content:center;font-size:40px;flex-shrink:0}
+.pl-main h3{font-size:20px}
+.pl-main p{font-size:13px;opacity:.8;margin-top:6px}
+.vid-row{display:flex;gap:14px;background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(13,60,110,.08);align-items:center}
+.vid-row .th{width:120px;height:72px;border-radius:8px;background:linear-gradient(120deg,var(--lblue),#c3dcf5);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.vid-row h5{color:var(--dblue);font-size:15px}
+.vid-row span{font-size:12px;color:var(--gray)}
+.live-box{background:linear-gradient(120deg,#b71c1c,#e53935);color:#fff;border-radius:14px;padding:18px;margin-bottom:20px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}50%{box-shadow:0 0 0 12px rgba(229,57,53,0)}}
+.live-box .lv{display:inline-block;background:#fff;color:#c62828;padding:2px 12px;border-radius:20px;font-size:12px;font-weight:800;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.4}}
+
+/* ADMIN */
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:10px;overflow:hidden}
+th{background:var(--dblue);color:#fff;padding:9px;text-align:left}
+td{padding:9px;border-bottom:1px solid #eef3f9;vertical-align:top}
+.file-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:12px 16px;margin-bottom:8px;box-shadow:0 2px 8px rgba(13,60,110,.08)}
+
+footer{background:var(--dblue);color:#9fc7ee;text-align:center;padding:22px;font-size:13px;margin-top:50px}
+h2.page-title{color:var(--dblue);margin-bottom:14px}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="logo">BS</div>
+    <div><h1>Hashan Ranainghe</h1><small>BUSINESS STUDIES</small></div>
+  </div>
+  <div id="navBtns"></div>
+</nav>
+
+<!-- ============ LANDING ============ -->
+<div id="landing">
+  <div class="hero">
+    <h2>Welcome to BS-Hashan Ranainghe LMS</h2>
+    <p>ඔබේ පන්තිය තෝරාගෙන ලියාපදිංචි වී, මාසික පැකේජ, පාඩම් පටිගත කිරීම්, ලෙසන් පැක් සහ PDF සටහන් සියල්ල එකම තැනකින්.</p>
+    <div class="teacher">👨‍🏫 Hashan Ranainghe — Business Studies (A/L)</div>
+  </div>
+  <div class="classes-sec">
+    <h3>ඔබේ පන්තිය තෝරන්න | Select Your Class</h3>
+    <p class="sub">Registration is separate for each class. එක් දුරකථන අංකයක් එක් වරක් පමණක් භාවිතා කළ හැක.</p>
+    <div class="class-grid" id="classGrid"></div>
+  </div>
+</div>
+
+<!-- ============ AUTH ============ -->
+<div id="auth" class="hidden">
+  <div class="center-box card">
+    <button class="btn2 btn-sm" onclick="show('landing')">← Back</button>
+    <h2 class="page-title" id="authTitle" style="margin-top:12px">Sign Up</h2>
+    <p id="authClass" style="color:var(--blue);font-weight:600;font-size:14px"></p>
+
+    <!-- LOGIN -->
+    <div id="fLogin">
+      <label>Phone Number (Username)</label><input id="liPhone" placeholder="07XXXXXXXX">
+      <label>Password</label><input id="liPass" type="password" placeholder="••••••">
+      <div style="margin-top:18px"><button class="btn" style="width:100%" onclick="doLogin()">Log In</button></div>
+      <p style="text-align:center;margin-top:12px;font-size:14px">
+        New student? <a href="#" style="color:var(--blue)" onclick="switchAuth('signup')">Sign Up</a> ·
+        <a href="#" style="color:var(--red)" onclick="switchAuth('forgot')">Forgot Password?</a>
+      </p>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="fSignup" class="hidden">
+      <label class="req">Full Name (සම්පූර්ණ නම)</label><input id="suName" placeholder="ex: Kasun Perera">
+      <label class="req">Phone Number</label><input id="suPhone" placeholder="07XXXXXXXX">
+      <label class="req">Password</label><input id="suPass" type="password" placeholder="Min 6 chars: A-Z a-z 0-9 symbol">
+      <label class="req">Confirm Password</label><input id="suPass2" type="password" placeholder="••••••">
+      <div id="suMsg"></div>
+      <div style="margin-top:18px"><button class="btn" style="width:100%" onclick="doSignup()">Register</button></div>
+      <p style="text-align:center;margin-top:12px;font-size:14px">Already have an account?
+        <a href="#" style="color:var(--blue)" onclick="switchAuth('login')">Log In</a></p>
+    </div>
+
+    <!-- FORGOT -->
+    <div id="fForgot" class="hidden">
+      <label class="req">Phone Number</label><input id="fgPhone" placeholder="07XXXXXXXX">
+      <label class="req">New Password</label><input id="fgPass" type="password" placeholder="Min 6 chars: A-Z a-z 0-9 symbol">
+      <label class="req">Confirm New Password</label><input id="fgPass2" type="password" placeholder="••••••">
+      <div id="fgMsg"></div>
+      <div style="margin-top:18px"><button class="btn" style="width:100%" onclick="doForgot()">Change Password</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STUDENT DASHBOARD ============ -->
+<div id="dash" class="hidden dash">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+    <h2 class="page-title" style="margin:0">🎓 <span id="stName"></span> <span style="font-size:14px;color:var(--gray)" id="stCls"></span></h2>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span id="permBadge"></span>
+      <button class="btn2 btn-sm" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab(event,'monthly')">📅 Monthly Package</button>
+    <button class="tab" onclick="openTab(event,'classes')">🎬 Classes</button>
+    <button class="tab" id="tabLesson" onclick="openTab(event,'lesson')">📦 Lesson Pack <span id="lockIco"></span></button>
+    <button class="tab" onclick="openTab(event,'files')">📄 Files</button>
+  </div>
+
+  <!-- MONTHLY -->
+  <div id="tab-monthly" class="tabPane">
+    <p style="margin-bottom:14px;color:var(--gray)">මාසික පැකේජයක් තෝරාගෙන ගෙවීම් කර, රිසිට්පත upload කරන්න. Admin අනුමත කළ පසු පන්ති වීඩියෝ බලාගත හැක.</p>
+    <div class="pack-grid" id="monthlyPacks"></div>
+    <h3 style="margin:20px 0 10px;color:var(--dblue)">My Submissions</h3>
+    <div id="myMonthly"></div>
+  </div>
+
+  <!-- CLASSES -->
+  <div id="tab-classes" class="tabPane hidden">
+    <div id="liveArea"></div>
+    <div id="classLocked" class="card hidden" style="text-align:center;color:var(--red)">
+      <h3>🔒 Classes Locked</h3><p>ඔබගේ මාසික පැකේජය admin අනුමත කළ පසු පන්ති වීඩියෝ විවෘත වේ.</p>
+    </div>
+    <div id="classList"></div>
+  </div>
+
+  <!-- LESSON PACK -->
+  <div id="tab-lesson" class="tabPane hidden">
+    <div id="lessonLocked" class="card hidden" style="text-align:center;color:var(--red)">
+      <h3>🔒 Lesson Pack Locked</h3><p>Lesson Pack සඳහා Adminගේ විශේෂ අවසරය (special permission) අවශ්‍යයි. කරුණාකර ඔබගේ පන්ති ගුරුවරයා සම්බන්ධ කරගන්න.</p>
+    </div>
+    <div id="lessonOpen">
+      <p style="margin-bottom:14px;color:var(--gray)">ලෙසන් පැක් එකක් තෝරාගෙන ගෙවීම් රිසිට්පත upload කරන්න. Admin අනුමත කළ පසු බලාගත හැක.</p>
+      <div class="pack-grid" id="lessonPacks"></div>
+      <h3 style="margin:20px 0 10px;color:var(--dblue)">My Submissions</h3>
+      <div id="myLesson"></div>
+    </div>
+  </div>
+
+  <!-- FILES -->
+  <div id="tab-files" class="tabPane hidden">
+    <p style="margin-bottom:14px;color:var(--gray)">ප්‍රශ්න පත්‍ර, සටහන් සහ PDF ගොනු මෙතනින් බාගන්න.</p>
+    <div id="fileList"></div>
+  </div>
+</div>
+
+<!-- ============ PACKAGE BUY FORM ============ -->
+<div id="buyForm" class="hidden dash" style="max-width:620px">
+  <div class="card">
+    <button class="btn2 btn-sm" onclick="closeBuy()">← Back</button>
+    <h2 class="page-title" style="margin-top:10px" id="buyTitle"></h2>
+    <p style="color:var(--gray);font-size:14px;margin-bottom:6px">විස්තර පුරවා ගෙවීම් රිසිට්පත upload කර Submit කරන්න. (රිසිට්පත photo හෝ PDF)</p>
+    <label class="req">Your Full Name (ඔබේ සම්පූර්ණ නම)</label><input id="bName">
+    <label class="req">Parent's Full Name (දෙමාපියන්ගේ සම්පූර්ණ නම)</label><input id="bParent">
+    <label class="req">Home Address (නිවසේ ලිපිනය)</label><input id="bAddr">
+    <label class="req">Telephone Number</label><input id="bTel" placeholder="07XXXXXXXX">
+    <label>Special Requirements (විශේෂ අවශ්‍යතා — අත්‍යවශ්‍ය නොවේ)</label><textarea id="bReq" rows="2" placeholder="Optional"></textarea>
+    <label class="req">Payment Receipt (ගෙවීම් රිසිට්පත)</label>
+    <input type="file" id="bFile" accept="image/*,application/pdf">
+    <div id="buyMsg"></div>
+    <div style="margin-top:18px"><button class="btn" style="width:100%" onclick="submitBuy()">Submit</button></div>
+  </div>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div id="admin" class="hidden dash">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+    <h2 class="page-title" style="margin:0">🛠️ Admin Panel</h2>
+    <div style="display:flex;gap:8px">
+      <button class="btn2 btn-sm" onclick="show('landing');renderNav()">View Site</button>
+      <button class="btn-red" onclick="logout()">Log Out</button>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="openTab(event,'aPending')">⏳ Pending Approvals</button>
+    <button class="tab" onclick="openTab(event,'aStudents')">👥 Students</button>
+    <button class="tab" onclick="openTab(event,'aClasses')">🎬 Manage Classes</button>
+    <button class="tab" onclick="openTab(event,'aFiles')">📄 Upload Files</button>
+  </div>
+
+  <div id="tab-aPending" class="tabPane">
+    <h3 style="margin-bottom:10px;color:var(--dblue)">Payment Submissions — Pending</h3>
+    <div id="pendList"></div>
+  </div>
+
+  <div id="tab-aStudents" class="tabPane hidden">
+    <h3 style="margin-bottom:10px;color:var(--dblue)">Registered Students</h3>
+    <div id="stuList"></div>
+  </div>
+
+  <div id="tab-aClasses" class="tabPane hidden">
+    <div class="admin-grid">
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--dblue)">Add Lesson Video</h3>
+        <label class="req">Class</label><select id="vClass"></select>
+        <label class="req">Video Title</label><input id="vTitle" placeholder="ex: Unit 01 - Part 1">
+        <label class="req">YouTube Link</label><input id="vUrl" placeholder="https://youtube.com/...">
+        <button class="btn" style="width:100%;margin-top:14px" onclick="addVideo()">Add Video</button>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;color:var(--dblue)">Add / Update Live Class</h3>
+        <label class="req">Class</label><select id="lClass"></select>
+        <label class="req">Live Title</label><input id="lTitle" placeholder="ex: Live - Unit 02 Revision">
+        <label class="req">Platform</label>
+        <select id="lType"><option>YouTube Live</option><option>Zoom</option></select>
+        <label class="req">Link</label><input id="lUrl" placeholder="https://...">
+        <button class="btn" style="width:100%;margin-top:14px" onclick="addLive()">Publish Live Class</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-aFiles" class="tabPane hidden">
+    <div class="card" style="max-width:560px">
+      <h3 style="margin-bottom:8px;color:var(--dblue)">Upload PDF / Paper</h3>
+      <p style="font-size:13px;color:var(--gray)">සියලුම පන්තිවල සිසුන්ට පෙනේ.</p>
+      <label class="req">File (PDF / Image)</label><input type="file" id="fUpload" accept="application/pdf,image/*">
+      <button class="btn" style="width:100%;margin-top:14px" onclick="uploadFile()">Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="adminLogin" class="hidden">
+  <div class="center-box card">
+    <button class="btn2 btn-sm" onclick="show('landing')">← Back</button>
+    <h2 class="page-title" style="margin-top:12px">Admin Log In</h2>
+    <label>Username</label><input id="adUser" placeholder="admin">
+    <label>Password</label><input id="adPass" type="password" placeholder="••••••••">
+    <div id="adMsg"></div>
+    <div style="margin-top:18px"><button class="btn" style="width:100%" onclick="doAdminLogin()">Log In</button></div>
+  </div>
+</div>
+
+<footer>© 2026 Hashan Ranainghe — Business Studies A/L · BS LMS · All Rights Reserved</footer>
+
+<script>
+/* ================= DATA STORE (localStorage) ================= */
+const KEY='bs_lms_v1';
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const LESSONPACKS=[{id:'lp1',name:'Unit 01 Pack',desc:'Introduction to Business · Full theory + notes'},{id:'lp2',name:'Unit 02 Pack',desc:'Business Environment · Full theory + notes'},{id:'lp3',name:'Unit 03 Pack',desc:'Business Ownership · Full theory + notes'}];
+const ADMIN={user:'admin',pass:'admin123'};
+
+function load(){let d=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(!d){d={users:{},videos:{},live:{},files:[],pend:[]};
+    ['2027 A/L Theory','2027 A/L Revision','2028 A/L Theory','2028 A/L MCQ'].forEach(c=>{d.videos[c]=[];d.live[c]=null;});save(d);}
+  return d;}
+function save(d){localStorage.setItem(KEY,JSON.stringify(d));}
+let DB=load();
+let curUser=null, curClass=null, buyCtx=null;
+
+/* ================= NAV / VIEWS ================= */
+function renderNav(){
+  const nb=document.getElementById('navBtns');
+  if(curUser||sessionStorage.getItem('bs_admin')){nb.innerHTML='';}
+  else{nb.innerHTML='<button class="btn2 btn-sm" onclick="openAdminLogin()">Admin</button>';}
+}
+function show(id){
+  ['landing','auth','dash','buyForm','admin','adminLogin'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function openTab(e,name){
+  e.target.closest('.tabs').parentElement; // noop guard
+  const root=e.target.closest('div.dash, #admin')||e.target.parentElement.parentElement;
+  root.querySelectorAll('.tabPane').forEach(p=>p.classList.add('hidden'));
+  root.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.remove('hidden');
+  e.target.classList.add('active');
+}
+
+/* ================= LANDING ================= */
+function renderClasses(){
+  const g=document.getElementById('classGrid');g.innerHTML='';
+  Object.keys(DB.videos).forEach(c=>{
+    const d=document.createElement('div');d.className='class-box';
+    d.innerHTML=`<div class="yr">${c.split(' ')[0]}</div><h4>${c}</h4><p>Click to Sign Up / Log In</p>
+      <button class="btn" style="margin-top:14px" onclick="pickClass('${c}')">Enter</button>`;
+    g.appendChild(d);});
+}
+function pickClass(c){curClass=c;
+  const known=Object.values(DB.users).find(u=>u.cls===c&&u.phone===sessionStorage.getItem('bs_last'));
+  show('auth');switchAuth(known?'login':'signup');
+  document.getElementById('authClass').textContent='📚 Class: '+c;}
+function switchAuth(m){
+  ['fLogin','fSignup','fForgot'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById('f'+m[0].toUpperCase()+m.slice(1)).classList.remove('hidden');
+  document.getElementById('authTitle').textContent=m==='login'?'Log In':m==='signup'?'Sign Up':'Reset Password';}
+
+/* ================= AUTH ================= */
+function validPass(p){return p.length>=6&&/[A-Z]/.test(p)&&/[a-z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p);}
+function doSignup(){
+  const name=suName.value.trim(),phone=suPhone.value.trim(),p1=suPass.value,p2=suPass2.value,m=document.getElementById('suMsg');
+  m.innerHTML='';
+  if(!name||!phone||!p1)return m.innerHTML='<div class="msg err">සියලු අත්‍යවශ්‍ය තැන් පුරවන්න.</div>';
+  if(DB.users[phone])return m.innerHTML='<div class="msg err">මෙම දුරකථන අංකය භාවිතා කර ඇත. (One phone = one account)</div>';
+  if(!validPass(p1))return m.innerHTML='<div class="msg err">Password අකුරු 6+, Capital, Simple, Number, Symbol මිශ්‍ර විය යුතුය.</div>';
+  if(p1!==p2)return m.innerHTML='<div class="msg err">Passwords නොගැලපේ.</div>';
+  DB.users[phone]={name,phone,pass:p1,cls:curClass,months:[],packs:[],lessonAccess:false};
+  save(DB);sessionStorage.setItem('bs_last',phone);
+  m.innerHTML='<div class="msg ok">✅ Registration successful! Log in කරන්න.</div>';
+  switchAuth('login');liPhone.value=phone;}
+function doLogin(){
+  const u=DB.users[liPhone.value.trim()],m=document.getElementById('suMsg');
+  if(!u||u.pass!==liPass.value){alert('❌ Invalid phone or password.');return;}
+  if(u.cls!==curClass){alert('❌ ඔබ මෙම පන්තියට ලියාපදිංචි වී නොමැත. ඔබේ පන්තිය: '+u.cls);return;}
+  sessionStorage.setItem('bs_last',u.phone);curUser=u;show('dash');renderDash();renderNav();}
+function doForgot(){
+  const phone=fgPhone.value.trim(),p1=fgPass.value,p2=fgPass2.value,m=document.getElementById('fgMsg');m.innerHTML='';
+  const u=DB.users[phone];
+  if(!u)return m.innerHTML='<div class="msg err">මෙම අංකය ලියාපදිංචි වී නොමැත.</div>';
+  if(!validPass(p1))return m.innerHTML='<div class="msg err">Password අකුරු 6+, Capital, Simple, Number, Symbol මිශ්‍ර විය යුතුය.</div>';
+  if(p1!==p2)return m.innerHTML='<div class="msg err">Passwords නොගැලපේ.</div>';
+  u.pass=p1;save(DB);m.innerHTML='<div class="msg ok">✅ Password changed! Log in කරන්න.</div>';
+  switchAuth('login');liPhone.value=phone;}
+function logout(){curUser=null;sessionStorage.removeItem('bs_admin');show('landing');renderNav();renderClasses();}
+
+/* ================= ADMIN AUTH ================= */
+function openAdminLogin(){show('adminLogin');}
+function doAdminLogin(){
+  if(adUser.value.trim()===ADMIN.user&&adPass.value===ADMIN.pass){
+    sessionStorage.setItem('bs_admin','1');show('admin');renderAdmin();renderNav();}
+  else document.getElementById('adMsg').innerHTML='<div class="msg err">Invalid credentials.</div>';}
+
+/* ================= STUDENT DASH ================= */
+function renderDash(){
+  const u=curUser;
+  stName.textContent=u.name;stCls.textContent='· '+u.cls;
+  permBadge.innerHTML=u.lessonAccess?'<span class="badge b-ok">⭐ Lesson Pack Access</span>':'<span class="badge b-no">Lesson Pack: No Access</span>';
+  lockIco.textContent=u.lessonAccess?'🔓':'🔒';
+  // monthly packs
+  const now=new Date();const months=[MONTHS[now.getMonth()],MONTHS[(now.getMonth()+1)%12]];
+  monthlyPacks.innerHTML='';lessonPacks.innerHTML='';
+  months.forEach(mn=>{
+    const ap=u.months.includes(mn);
+    monthlyPacks.innerHTML+=packCard('m:'+mn,mn+' Package','Monthly full access · '+u.cls,ap?'Approved':(DB.pend.find(p=>p.phone===u.phone&&p.item===mn)?'Pending':'Not purchased'));});
+  LESSONPACKS.forEach(lp=>{
+    const ap=u.packs.includes(lp.id);
+    lessonPacks.innerHTML+=packCard('p:'+lp.id,lp.name,lp.desc,ap?'Approved':(DB.pend.find(p=>p.phone===u.phone&&p.item===lp.id)?'Pending':'Not purchased'));});
+  renderMySubs();renderLive();renderClassesTab();renderFiles();
+  // lesson lock
+  const locked=!u.lessonAccess;
+  lessonLocked.classList.toggle('hidden',!locked);lessonOpen.classList.toggle('hidden',locked);
+  tabLesson.classList.toggle('locked',locked);
+}
+function packCard(id,title,desc,status){
+  const cls=status==='Approved'?'b-ok':status==='Pending'?'b-pend':'b-no';
+  return `<div class="pack-card" onclick="openBuy('${id}')"><div class="ph">🎓</div>
+    <div class="bd"><h4>${title}</h4><p>${desc}</p>
+    <p style="margin-top:8px"><span class="badge ${cls}">${status}</span></p></div></div>`;}
+function renderMySubs(){
+  const mine=DB.pend.filter(p=>p.phone===curUser.phone);
+  const row=t=>mine.filter(p=>p.type===t).map(p=>`<div class="file-row"><div><b>${p.item}</b><br><small style="color:var(--gray)">${p.name} · ${p.date} · <a href="${p.file}" target="_blank">View Receipt</a></small></div><span class="badge ${p.status==='Approved'?'b-ok':'b-pend'}">${p.status}</span></div>`).join('')||'<p style="color:var(--gray);font-size:14px">No submissions yet.</p>';
+  myMonthly.innerHTML=row('monthly');myLesson.innerHTML=row('pack');}
+
+/* ---- BUY ---- */
+function openBuy(id){
+  const ap=id.startsWith('m:')?curUser.months.includes(id.slice(2)):curUser.packs.includes(id.slice(2));
+  if(ap){alert('✅ Already approved for this item.');return;}
+  buyCtx=id;buyTitle.textContent=(id.startsWith('m:')?'📅 Monthly Package — ':'📦 ')+id.slice(2);
+  bName.value=curUser.name;bTel.value=curUser.phone;document.getElementById('buyMsg').innerHTML='';
+  show('buyForm');}
+function closeBuy(){buyCtx=null;show('dash');}
+function submitBuy(){
+  const req=[['bName','Name'],['bParent',"Parent's Name"],['bAddr','Address'],['bTel','Telephone']];
+  for(const [id,l] of req)if(!document.getElementById(id).value.trim()){document.getElementById('buyMsg').innerHTML=`<div class="msg err">${l} අත්‍යවශ්‍යයි.</div>`;return;}
+  const f=bFile.files[0];
+  if(!f){document.getElementById('buyMsg').innerHTML='<div class="msg err">රිසිට්පත upload කරන්න (photo/PDF).</div>';return;}
+  if(f.size>2.5e6){document.getElementById('buyMsg').innerHTML='<div class="msg err">File එක විශාලයි (max ~2.5MB).</div>';return;}
+  const r=new FileReader();
+  r.onload=()=>{
+    DB.pend.push({type:buyCtx.startsWith('m:')?'monthly':'pack',item:buyCtx.slice(2),phone:curUser.phone,
+      name:bName.value.trim(),parent:bParent.value.trim(),addr:bAddr.value.trim(),tel:bTel.value.trim(),
+      req:bReq.value.trim(),file:r.result,fname:f.name,date:new Date().toLocaleDateString(),status:'Pending'});
+    save(DB);alert('✅ Submitted! Admin අනුමත කළ පසු access ලැබේ.');closeBuy();renderDash();};
+  r.readAsDataURL(f);}
+
+/* ---- CLASSES TAB ---- */
+function monthApproved(){return curUser.months.length>0;}
+function renderLive(){
+  const lv=DB.live[curUser.cls];liveArea.innerHTML='';
+  if(lv){liveArea.innerHTML=`<div class="live-box"><span class="lv">🔴 LIVE NOW</span>
+    <h3 style="margin:8px 0">${lv.title}</h3><p style="font-size:13px;opacity:.9;margin-bottom:10px">${lv.type}</p>
+    <a href="${lv.url}" target="_blank"><button class="btn" style="background:#fff;color:#c62828">Join Live Class →</button></a></div>`;}}
+function renderClassesTab(){
+  const locked=!monthApproved();
+  classLocked.classList.toggle('hidden',!locked);classList.innerHTML='';
+  if(locked)return;
+  const vs=DB.videos[curUser.cls]||[];
+  if(!vs.length){classList.innerHTML='<div class="card" style="text-align:center;color:var(--gray)">තවම වීඩියෝ නැත.</div>';return;}
+  classList.innerHTML=`<div class="pl-main"><div class="thumb">🎬</div>
+    <div><h3>${curUser.cls} — Lessons</h3><p>${vs.length} lessons · YouTube playlist style</p>
+    <a href="${vs[0].url}" target="_blank"><button class="btn" style="margin-top:10px;background:#fff;color:var(--dblue)">▶ Start First Lesson</button></a></div></div>`+
+    vs.map((v,i)=>`<div class="vid-row"><div class="th">▶️</div>
+      <div style="flex:1"><h5>${i+1}. ${v.title}</h5><span>Lesson video · YouTube</span></div>
+      <a href="${v.url}" target="_blank"><button class="btn btn-sm">Watch</button></a></div>`).join('');}
+
+/* ---- FILES ---- */
+function renderFiles(){
+  fileList.innerHTML=DB.files.length?DB.files.map((f,i)=>`<div class="file-row">
+    <div>📄 <b>${f.name}</b><br><small style="color:var(--gray)">${f.date}</small></div>
+    <a href="${f.data}" target="_blank" download="${f.name}"><button class="btn btn-sm">Download</button></a></div>`).join('')
+    :'<div class="card" style="text-align:center;color:var(--gray)">Files නැත.</div>';}
+
+/* ================= ADMIN ================= */
+function renderAdmin(){renderPending();renderStudents();
+  const opts=Object.keys(DB.videos).map(c=>`<option>${c}</option>`).join('');
+  vClass.innerHTML=opts;lClass.innerHTML=opts;}
+function renderPending(){
+  const list=DB.pend.filter(p=>p.status==='Pending');
+  pendList.innerHTML=list.length?`<table><tr><th>Student</th><th>Item</th><th>Details</th><th>Receipt</th><th>Action</th></tr>${
+    list.map(p=>{const u=DB.users[p.phone];return `<tr>
+      <td><b>${p.name}</b><br>${p.phone}<br><small>${u?u.cls:''}</small></td>
+      <td>${p.type==='monthly'?'📅':'📦'}<br><b>${p.item}</b></td>
+      <td style="font-size:12px">Parent: ${p.parent}<br>Addr: ${p.addr}<br>Tel: ${p.tel}${p.req?'<br>Req: '+p.req:''}</td>
+      <td><a href="${p.file}" target="_blank">View</a></td>
+      <td><button class="btn-green" onclick="approvePend(${DB.pend.indexOf(p)})">Approve</button>
+      <button class="btn-red" onclick="rejectPend(${DB.pend.indexOf(p)})" style="margin-top:5px">Reject</button></td></tr>`;}).join('')}</table>`
+    :'<div class="card" style="text-align:center;color:var(--gray)">No pending submissions. ✅</div>';}
+function approvePend(i){const p=DB.pend[i],u=DB.users[p.phone];p.status='Approved';
+  if(p.type==='monthly'){if(!u.months.includes(p.item))u.months.push(p.item);}
+  else{if(!u.packs.includes(p.item))u.packs.push(p.item);}
+  save(DB);renderPending();renderStudents();}
+function rejectPend(i){DB.pend.splice(i,1);save(DB);renderPending();}
+function renderStudents(){
+  const us=Object.values(DB.users);
+  stuList.innerHTML=us.length?`<table><tr><th>Name / Phone</th><th>Class</th><th>Approved Months</th><th>Lesson Packs</th><th>Special Permission</th></tr>${
+    us.map(u=>`<tr><td><b>${u.name}</b><br>${u.phone}</td><td>${u.cls}</td>
+      <td>${u.months.join(', ')||'—'}</td><td>${u.packs.map(p=>LESSONPACKS.find(l=>l.id===p)?.name||p).join(', ')||'—'}</td>
+      <td>${u.lessonAccess?'<span class="badge b-ok">Granted</span> <button class="btn-red" onclick="togglePerm(\''+u.phone+'\')">Remove</button>'
+        :'<button class="btn-green" onclick="togglePerm(\''+u.phone+'\')">Grant Access</button>'}</td></tr>`).join('')}</table>`
+    :'<div class="card" style="text-align:center;color:var(--gray)">No students yet.</div>';}
+function togglePerm(phone){const u=DB.users[phone];u.lessonAccess=!u.lessonAccess;save(DB);renderStudents();}
+function addVideo(){
+  if(!vTitle.value.trim()||!vUrl.value.trim()){alert('Title සහ link අත්‍යවශ්‍යයි.');return;}
+  DB.videos[vClass.value].push({title:vTitle.value.trim(),url:vUrl.value.trim()});save(DB);
+  vTitle.value='';vUrl.value='';alert('✅ Video added to '+vClass.value);}
+function addLive(){
+  if(!lTitle.value.trim()||!lUrl.value.trim()){alert('Title සහ link අත්‍යවශ්‍යයි.');return;}
+  DB.live[lClass.value]={title:lTitle.value.trim(),url:lUrl.value,type:lType.value};save(DB);
+  lTitle.value='';lUrl.value='';alert('🔴 Live class published for '+lClass.value);}
+function uploadFile(){
+  const f=fUpload.files[0];if(!f){alert('File එක් කරන්න.');return;}
+  if(f.size>3e6){alert('File too large (max ~3MB for single-file storage).');return;}
+  const r=new FileReader();
+  r.onload=()=>{DB.files.unshift({name:f.name,data:r.result,date:new Date().toLocaleDateString()});save(DB);alert('✅ Uploaded: '+f.name);};
+  r.readAsDataURL(f);}
+
+/* ================= INIT ================= */
+if(sessionStorage.getItem('bs_admin')){show('admin');renderAdmin();}
+else{renderClasses();}
+renderNav();
+</script>
+</body>
+</html>
